@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display';
+  --font-body: 'Inter';
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: #F8F5F0;
+  color: #16150F;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: #EBF2ED; color: #2A4E38; }
+
+@layer components {
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium text-sm
+           rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-moss/30;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-paper px-5 py-2.5
+           hover:bg-ink/85 active:scale-[0.98];
+  }
+  .btn-moss {
+    @apply btn bg-moss text-white px-5 py-2.5
+           hover:bg-moss-dark active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn border border-ink/12 text-ink/70 px-5 py-2.5 bg-white
+           hover:bg-mist hover:text-ink hover:border-ink/20 active:scale-[0.98];
+  }
+  .btn-sm {
+    @apply !px-3.5 !py-1.5 !text-xs !rounded-lg;
+  }
+
+  /* Inputs */
+  .field-label {
+    @apply block text-xs font-medium text-ink/50 mb-1.5 tracking-wider uppercase;
+  }
+  .field-input {
+    @apply w-full px-4 py-3 bg-white border border-ink/10 rounded-xl text-sm text-ink
+           placeholder:text-ink/30 outline-none transition-all duration-200
+           focus:border-moss/50 focus:ring-3 focus:ring-moss/10
+           hover:border-ink/20;
+  }
+  .field-select {
+    @apply field-input appearance-none cursor-pointer;
+  }
+  .field-textarea {
+    @apply field-input resize-none;
+  }
+
+  /* Cards */
+  .surface {
+    @apply bg-white border border-ink/8 rounded-2xl shadow-card;
+  }
+  .surface-sm {
+    @apply bg-white border border-ink/8 rounded-xl shadow-soft;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center text-[10px] font-semibold px-2.5 py-1
+           rounded-full uppercase tracking-widest;
+  }
+  .badge-lost {
+    @apply badge bg-clay-light text-clay;
+  }
+  .badge-found {
+    @apply badge bg-moss-light text-moss-dark;
+  }
+  .badge-resolved {
+    @apply badge bg-mist text-ink/40;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-gradient-to-r from-mist via-paper to-mist bg-[length:800px_100%]
+           animate-shimmer rounded-xl;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-ink/8 my-6;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4cfc8; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #b8b2aa; }
